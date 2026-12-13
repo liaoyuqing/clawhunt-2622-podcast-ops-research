@@ -1,0 +1,46 @@
+# verify.log - #2622 research deliverables
+# root: (relative to repo) docs/memo.md, docs/asset-conversion.md, data/sources.csv
+
+[PASS] C1 memo length 3000-5000 CJK
+    - memo_chars: expect=<10000 per delivery text (memo itself unrestricted) actual=7932
+    - memo_cjk: expect=3000 <= cjk <= 5000 actual=4963
+[PASS] C2 three shows, one section each
+    - show_sections: expect=3 actual=3
+    - section_A: expect=present actual=yes
+    - section_B: expect=present actual=yes
+    - section_C: expect=present actual=yes
+[PASS] C3 six research questions per show
+    - show_A_questions: expect=6 actual=6
+    - show_B_questions: expect=6 actual=6
+    - show_C_questions: expect=6 actual=6
+    - undisclosed_markers: expect=>=1 and each explained as official non-disclosure actual=32
+    - undisclosed_note: expect=explains official non-disclosure actual=yes
+[PASS] C4 asset conversion: >=6 types with role and channel
+    - asset_types: expect=>=6 actual=9
+    - types_with_role_and_channel: expect=0 missing actual=0
+[PASS] C5 takeaways >=5
+    - takeaway_items: expect=>=5 actual=6
+    - mapped_destinations: expect=4 actual=4
+[PASS] C6 sources CSV: >=8 rows, each with url and access date
+    - source_rows: expect=>=8 actual=9
+    - rows_with_date: expect=all actual=9/9
+    - rows_with_url: expect=all actual=9/9
+    - distinct_shows: expect=3 actual=3
+[PASS] C7 personal name blacklist hits = 0
+    - names_in_memo: expect=0 actual=0
+    - names_in_assets: expect=0 actual=0
+    - names_in_csv: expect=0 actual=0
+    - names_in_readme: expect=0 actual=0
+[PASS] C8 contact info hits = 0
+    - contacts_in_memo: expect=0 actual=0
+    - contacts_in_assets: expect=0 actual=0
+    - contacts_in_csv: expect=0 actual=0
+    - contacts_in_readme: expect=0 actual=0
+[PASS] C9 repo hygiene
+    - full_40_sha: expect=0 actual=0
+    - secret_patterns: expect=0 actual=0
+    - local_addresses: expect=0 actual=0
+
+SUMMARY checks=9 passed=9 failed=0
+SUMMARY memo_chars=7932 memo_cjk=4963 sources=9 assets=9 takeaways=6
+RESULT PASS
